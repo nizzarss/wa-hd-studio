@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';import {VitePWA} from 'vite-plugin-pwa';
+export default defineConfig({base:'/wa-hd-studio/',plugins:[react(),VitePWA({registerType:'autoUpdate',includeAssets:['icon.svg'],manifest:{name:'WA HD Studio',short_name:'WA HD',description:'Optimalkan foto dan video untuk WhatsApp Status.',theme_color:'#071b17',background_color:'#071b17',display:'standalone',start_url:'/wa-hd-studio/',scope:'/wa-hd-studio/',icons:[{src:'icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]}})]});
