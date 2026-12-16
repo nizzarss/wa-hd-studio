@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useRef,useState} from 'react';
 import {FFmpeg} from '@ffmpeg/ffmpeg';
 import {fetchFile,toBlobURL} from '@ffmpeg/util';
 import {ArrowDownToLine,Check,ImagePlus,Menu,ShieldCheck,Sparkles,Upload,Video,X,Zap,Share2,RefreshCw} from 'lucide-react';
@@ -9,7 +9,6 @@ export default function App(){
  const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[kind,setKind]=useState<'image'|'video'>('image');
  const [quality,setQuality]=useState<Quality>('high'),[busy,setBusy]=useState(false),[progress,setProgress]=useState(0),[output,setOutput]=useState<Output|null>(null),[error,setError]=useState(''),[ffmpegReady,setFfmpegReady]=useState(false),[loadingEngine,setLoadingEngine]=useState(false),[shareMessage,setShareMessage]=useState('');
  const input=useRef<HTMLInputElement>(null),engine=useRef<FFmpeg|null>(null);
- useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);if(output)URL.revokeObjectURL(output.url)},[preview,output]);
  function clearOutput(){if(output)URL.revokeObjectURL(output.url);setOutput(null)}
  function choose(f?:File){if(!f)return;setError('');setShareMessage('');clearOutput();if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){setError('Pilih file foto atau video yang valid.');return}if(f.size>150*1024*1024){setError('Ukuran file maksimal 150 MB agar pemrosesan di HP lebih stabil.');return}if(preview)URL.revokeObjectURL(preview);setFile(f);setKind(f.type.startsWith('video/')?'video':'image');setPreview(URL.createObjectURL(f))}
  async function getEngine(){if(engine.current&&ffmpegReady)return engine.current;setLoadingEngine(true);try{const ff=new FFmpeg();ff.on('progress',({progress})=>setProgress(Math.max(0,Math.min(100,Math.round(progress*100)))));await ff.load({coreURL:await toBlobURL(CORE+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(CORE+'/ffmpeg-core.wasm','application/wasm')});engine.current=ff;setFfmpegReady(true);return ff}catch(e){throw new Error('Mesin video gagal dimuat. Periksa koneksi internet lalu coba lagi.')}finally{setLoadingEngine(false)}}
