@@ -4,7 +4,7 @@ import {fetchFile,toBlobURL} from '@ffmpeg/util';
 import {ArrowDownToLine,Check,ImagePlus,Menu,ShieldCheck,Sparkles,Upload,Video,X,Zap,Share2,RefreshCw} from 'lucide-react';
 type Quality='balanced'|'high'|'max';
 type Output={url:string;name:string;blob:Blob};
-const CORE='https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd';
+const CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
 export default function App(){
  const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[kind,setKind]=useState<'image'|'video'>('image');
  const [quality,setQuality]=useState<Quality>('high'),[busy,setBusy]=useState(false),[progress,setProgress]=useState(0),[output,setOutput]=useState<Output|null>(null),[error,setError]=useState(''),[ffmpegReady,setFfmpegReady]=useState(false),[loadingEngine,setLoadingEngine]=useState(false),[shareMessage,setShareMessage]=useState('');
